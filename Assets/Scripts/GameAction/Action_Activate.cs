@@ -7,7 +7,7 @@ public class Action_Activate : IPlayerAction {
 
     public bool CanUse(CardBase card, Player player, GameState state) {
         Phase phase = state.CurPhase;
-        bool pass = phase == Phase.Main1 && card.HasEffect;
+        bool pass = phase == Phase.Main1 && card.HasEffect && card.Effect.CheckCanActive();
         if (card is Card_Trap trap) {
             pass = pass && !trap.SetAndDown;
         }

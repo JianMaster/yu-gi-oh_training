@@ -8,6 +8,7 @@ public class GameController {
     DuelAction _duelAction;
     public GameController(GameState state) {
         _gameState = state;
+        _duelAction = new ();
     }
 
     public void GameStart() {
@@ -31,7 +32,7 @@ public class GameController {
 
     void NextPhase() {
         _gameState.NextPhase();
-        if (_gameState.CurPhase == Phase.Draw && _gameState.Turn == 1) {
+        if (_gameState.CurPhase == Phase.Draw && _gameState.Turn != 1) {
             _duelAction.Draw(_gameState.TurnOwner, GameDefines.DRAW_CARD_COUNT);
         }
     }

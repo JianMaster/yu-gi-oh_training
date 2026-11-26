@@ -10,7 +10,7 @@ public struct Zone : IEquatable<Zone> {
     }
 
     public override bool Equals(object obj) {
-        return obj is Zone && Equals(obj);
+        return obj is Zone zone && Equals(zone);
     }
 
     public override int GetHashCode() {
