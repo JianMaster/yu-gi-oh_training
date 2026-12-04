@@ -19,7 +19,7 @@ public class Action_Activate : IPlayerAction {
         var card = ctx.selectedCard;
         var fromZone = card.Zone;
         var toZone = ctx.toZone;
-        var effect = card.Effect;
+        // var effect = card.Effect;
         if (card.Owner != player) {
             Debug.LogError("卡牌不属于该玩家");
             return;

@@ -1,3 +1,3 @@
 public interface IPlayerSelector {
-    Player Select(ActionContext ctx);
+    Player Select(EffectContext ctx);
 }

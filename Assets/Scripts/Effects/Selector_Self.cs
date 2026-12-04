@@ -1,5 +1,5 @@
 public class Selector_Self : IPlayerSelector {
-    public Player Select(ActionContext ctx) {
-        return ctx.player;
+    public Player Select(EffectContext ctx) {
+        return ctx.activater;
     }
 }

@@ -15,7 +15,7 @@ public static class CardFactory {
             card = new Card_Trap(cardData, player);
         }
         Assert.IsNotNull(card);
-        card.InitEffect(EffectFactory.CreateInstance(card));
+        card.InitEffect(CardScripts.GetEffect(cardId));
         return card;
     }
 }

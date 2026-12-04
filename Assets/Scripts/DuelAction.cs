@@ -24,21 +24,20 @@ public class DuelAction {
         Debug.Log(TextData.Instance.GetFormatText(Text_ID.Destroy, player.ID, card.Name));
     }
 
-    public void Damage(Player player, int value, ActionContext ctx) {
-        player.ChangeHp(-value);
-        bool attackSuccess = ctx.damageTarget == ctx.opponent;
+    public void Damage(Player p1, Player p2, int v, DamageType type, CardBase c1, CardBase c2 = null) {
+        p2.ChangeHp(-v);
         var info = new DamageEvent() {
-            type = DamageType.Battle,
-            source = ctx.damageSource,
-            target = ctx.damageTarget,
-            sourceCard = attackSuccess ? ctx.selectedCard : ctx.targetCard,
-            damage = ctx.damage
+            type = type,
+            source = p1,
+            target = p2,
+            sourceCard = c1,
+            damage = v
         };
         EventSystem.Trigger(info);
     }
 
-    public void Heal(Player player, int value) {
-        player.ChangeHp(value);
+    public void Heal(Player p1, Player p2, int v, CardBase c1) {
+        p2.ChangeHp(v);
     }
 
 }
